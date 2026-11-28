@@ -321,6 +321,24 @@ BigInteger BigInteger::operator--(int) {
     return temp;
 }
 
+BigInteger power(int exp) const {
+    if (exp < 0) throw runtime_error("Negative exponents not supported");
+    if (exp == 0) return BigInteger(1);
+
+    BigInteger result(1);
+    BigInteger base = *this;
+
+    while (exp > 0) {
+        if (exp % 2 == 1) {
+            result = result * base;
+        }
+        base = base * base;
+        exp /= 2;
+    }
+    return result;
+}
+
+
 // ======================== Misc ===============================
 
 std::string BigInteger::to_string() const {
